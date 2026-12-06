@@ -325,23 +325,23 @@ def _pkr(value: float | int, compact: bool = False) -> str:
 
 def _plotly(fig, height: int = 370, legend: bool = True):
     fig.update_layout(
-        height=max(height, 420),
-        margin=dict(l=32, r=28, t=104 if legend else 68, b=48),
+        height=max(height, 450),
+        margin=dict(l=42, r=36, t=124 if legend else 76, b=68),
         paper_bgcolor=SURFACE,
         plot_bgcolor=SURFACE,
-        font=dict(family="Aptos, Segoe UI, sans-serif", color=INK, size=12),
-        title_font=dict(size=15, color=INK),
+        font=dict(family="Aptos, Segoe UI, sans-serif", color=INK, size=11),
+        title_font=dict(size=13, color=INK),
         hoverlabel=dict(bgcolor=INK, font_color="white"),
     )
     if legend:
         fig.update_layout(
-            title=dict(x=0.01, y=0.94, xanchor="left", yanchor="top", font=dict(size=15)),
-            legend=dict(orientation="h", yanchor="bottom", y=1.15, xanchor="left", x=0, font=dict(size=11)),
+            title=dict(x=0.01, y=0.91, xanchor="left", yanchor="top", font=dict(size=13)),
+            legend=dict(orientation="h", yanchor="bottom", y=1.16, xanchor="left", x=0, font=dict(size=10)),
         )
     else:
         fig.update_layout(showlegend=False)
-    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=False, linecolor=GRID, automargin=True, tickfont=dict(size=11))
-    fig.update_yaxes(showgrid=False, zeroline=False, linecolor=GRID, automargin=True, tickfont=dict(size=11))
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=False, linecolor=GRID, automargin=True, tickfont=dict(size=10), title_font=dict(size=11))
+    fig.update_yaxes(showgrid=False, zeroline=False, linecolor=GRID, automargin=True, tickfont=dict(size=10), title_font=dict(size=11))
     return fig
 
 
@@ -357,15 +357,15 @@ def _show_chart(container, figure, alt: str, height: int = 370, legend: bool = T
 def _show_overview_chart(figure, alt: str, height: int, left_margin: int = 54):
     figure.update_layout(
         height=height,
-        margin=dict(l=left_margin, r=34, t=112, b=64),
-        font=dict(family="Aptos, Segoe UI, sans-serif", size=12, color=INK),
-        title=dict(x=0.01, y=0.94, xanchor="left", yanchor="top", font=dict(size=15, color=INK)),
-        legend=dict(orientation="h", yanchor="bottom", y=1.13, xanchor="left", x=0, font=dict(size=11)),
+        margin=dict(l=left_margin, r=40, t=128, b=72),
+        font=dict(family="Aptos, Segoe UI, sans-serif", size=11, color=INK),
+        title=dict(x=0.01, y=0.91, xanchor="left", yanchor="top", font=dict(size=13, color=INK)),
+        legend=dict(orientation="h", yanchor="bottom", y=1.16, xanchor="left", x=0, font=dict(size=10)),
         paper_bgcolor=SURFACE,
         plot_bgcolor=SURFACE,
     )
-    figure.update_xaxes(automargin=True, tickfont=dict(size=11, color=INK), title_font=dict(size=12, color=INK))
-    figure.update_yaxes(automargin=True, tickfont=dict(size=11, color=INK), title_font=dict(size=12, color=INK))
+    figure.update_xaxes(automargin=True, tickfont=dict(size=10, color=INK), title_font=dict(size=11, color=INK))
+    figure.update_yaxes(automargin=True, tickfont=dict(size=10, color=INK), title_font=dict(size=11, color=INK))
     st.plotly_chart(figure, width="stretch", height=height, alt=alt, config={"displayModeBar": False})
 
 
